@@ -24,8 +24,8 @@ jobs:
           flutter create --platforms=android --project-name widad app
           cp main.dart app/lib/ && cp pubspec.yaml app/ && rm -rf app/test
           sed -i 's/android:label="widad"/android:label="مكتبة وداد"/' app/android/app/src/main/AndroidManifest.xml
-          cd app && flutter pub get && flutter build apk --release
+          cd app && flutter pub get && flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
           name: widad-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
