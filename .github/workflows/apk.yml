@@ -1,0 +1,31 @@
+name: APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - name: Signing key (created once)
+        run: |
+          if [ ! -f key.jks ]; then
+            keytool -genkeypair -keystore key.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname "CN=Widad"
+            git config user.name bot && git config user.email bot@users.noreply.github.com
+            git add key.jks && git commit -m key && git push
+          fi
+          mkdir -p ~/.android && cp key.jks ~/.android/debug.keystore
+      - name: Build
+        run: |
+          flutter create --platforms=android --project-name widad app
+          cp main.dart app/lib/ && cp pubspec.yaml app/ && rm -rf app/test
+          sed -i 's/android:label="widad"/android:label="مكتبة وداد"/' app/android/app/src/main/AndroidManifest.xml
+          cd app && flutter pub get && flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: widad-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
