@@ -1,6 +1,6 @@
 name: widad
 publish_to: none
-version: 1.0.0+1
+version: 2.0.0+2
 environment:
   sdk: ^3.4.0
 dependencies:
@@ -8,5 +8,10 @@ dependencies:
   flutter_localizations: {sdk: flutter}
   image_picker: ^1.1.2
   path_provider: ^2.1.4
+  file_picker: ^13.6.3
+  video_player: ^2.9.0
+  audioplayers: ^6.1.0
+  flutter_pdfview: ^1.4.0
+  open_filex: ^4.5.0
 flutter:
   uses-material-design: true
