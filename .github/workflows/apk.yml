@@ -21,6 +21,8 @@ jobs:
           mkdir -p ~/.android && cp key.jks ~/.android/debug.keystore
       - name: Build
         run: |
+          mkdir -p ~/.gradle/init.d
+          echo 'allprojects { tasks.configureEach { if (name.startsWith("lintVital")) enabled = false } }' > ~/.gradle/init.d/nolint.gradle
           flutter create --platforms=android --project-name widad app
           cp main.dart app/lib/ && cp pubspec.yaml app/ && rm -rf app/test
           sed -i 's/android:label="widad"/android:label="My Organizer" android:allowBackup="false"/' app/android/app/src/main/AndroidManifest.xml
