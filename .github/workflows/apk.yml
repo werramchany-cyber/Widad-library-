@@ -23,9 +23,10 @@ jobs:
         run: |
           flutter create --platforms=android --project-name widad app
           cp main.dart app/lib/ && cp pubspec.yaml app/ && rm -rf app/test
-          sed -i 's/android:label="widad"/android:label="مكتبة وداد"/' app/android/app/src/main/AndroidManifest.xml
-          cd app && flutter pub get && flutter build apk --debug
+          sed -i 's/android:label="widad"/android:label="My Organizer" android:allowBackup="false"/' app/android/app/src/main/AndroidManifest.xml
+          sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"><uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>|' app/android/app/src/main/AndroidManifest.xml
+          cd app && flutter pub get && flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
-          name: widad-apk
-          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          name: my-organizer-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
